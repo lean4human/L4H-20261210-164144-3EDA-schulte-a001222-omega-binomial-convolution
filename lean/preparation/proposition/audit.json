@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both counts are zero at 1, so the definitions also handle either endpoint divisor when its paired argument is 1.",
+      "clause": "prime-factor-counts",
+      "conclusion": "The left exponent and the exponent of x use the total count. The exponent of y uses the distinct count of the quotient.",
+      "definitions": "ArithmeticFunction.cardFactors counts the prime-factor list with multiplicity. ArithmeticFunction.cardDistinctFactors counts its deduplicated prime factors.",
+      "dependencies": "Mathlib supplies both arithmetic functions. OEIS A001222 NAME and the A001221 link on HTML line 210 supply their source meanings.",
+      "hypotheses": "The condition 0 < n and the divisor binder ensure that all three count arguments are positive natural numbers.",
+      "nonvacuity": "The index 1 is allowed, and prime powers such as 4 distinguish the two definitions since the counts there are 2 and 1.",
+      "quantifiers": "The count meanings apply at every positive argument m, in particular at n, each divisor d, and each complementary quotient n / d.",
+      "scope_and_credit": "Schulte uses A001222 and the linked A001221 in the 2018 comment. The count notation in the frozen text makes those choices explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admitted n is 1 and index 0 lies outside the source domain. Either parameter and their sum may vanish.",
+      "clause": "universal-domain",
+      "conclusion": "For each admitted n and each independently chosen complex pair the full equality on Target lines 7–12 is required.",
+      "definitions": "The symbols ℂ and ℕ denote complex and natural numbers, and 0 < n selects the positive index set.",
+      "dependencies": "Complex numbers and natural order come from Mathlib. OEIS HTML lines 184 and 210 give the initial index and the complex parameter domain.",
+      "hypotheses": "Positivity is the only guard. The complex pair can have any value of x+y, including values other than one.",
+      "nonvacuity": "Every complex pair is admissible at n = 1. For example, x = y = 1 is admissible and has x+y = 2.",
+      "quantifiers": "The Lean forall binds x and y independently over the complex numbers and n over the naturals, with a guard admitting each positive n.",
+      "scope_and_credit": "Werner Schulte poses the universal conjecture on February 10, 2018. The same comment credits Dressler and van de Lune for x = 1−y.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint d = 1 gives quotient n, and d = n gives quotient 1. At n = 1 these are the same single summand.",
+      "clause": "divisors-and-quotient",
+      "conclusion": "The source factors g(d) and h(n/d) appear in the same divisor order inside the Lean summand.",
+      "definitions": "Nat.divisors enumerates the finite set of positive divisors of positive n. Natural n / d equals the exact complementary factor.",
+      "dependencies": "Mathlib supplies Nat.divisors, natural division, and finite sums. The source writes the complementary quotient explicitly on OEIS HTML line 210.",
+      "hypotheses": "Membership in n.divisors ensures d divides n and d is positive. Since n is positive as well, the quotient is a positive integer.",
+      "nonvacuity": "The divisor set contains 1 for every allowed n. In particular n = 2 has the two summands indexed by 1 and 2.",
+      "quantifiers": "For each positive n the sum covers each d in n.divisors once. The quotient in each summand is determined by n and d.",
+      "scope_and_credit": "This clause follows Schulte’s 2018 Dirichlet-convolution sum over d | n and fixes its complementary-divisor convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excess vanishes at 1 and at squarefree arguments. A repeated prime contributes its multiplicity minus one.",
+      "clause": "nonnegative-excess",
+      "conclusion": "The natural difference of the two counts is the entire exponent of the grouped base x+y within h(n/d).",
+      "definitions": "A046660 is the total count minus the distinct count. Deduplication can only shorten the prime-factor list, so natural subtraction gives that difference.",
+      "dependencies": "The A046660 link title on OEIS HTML lines 210 and 456 gives the difference. Mathlib provides both count functions and natural subtraction.",
+      "hypotheses": "Each divisor quotient is positive. Nonnegativity follows from the count definitions, and adds no guard on the complex parameters.",
+      "nonvacuity": "At m = 4 the total count is 2 and the distinct count is 1, so the excess can be strictly positive.",
+      "quantifiers": "For every admitted quotient m = n / d the count difference is evaluated at m. The same nonnegativity holds for every positive m.",
+      "scope_and_credit": "The A046660 factor in Schulte’s 2018 h is the excess for the complementary divisor. The target expands the linked sequence into its defining counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the exponents are all zero. At x = y = 0 those powers still evaluate to 1 at that index.",
+      "clause": "zero-power-convention",
+      "conclusion": "The zero powers in both sides of the stated equality are interpreted by the source convention 0^0 = 1.",
+      "definitions": "The bases are complex numbers and the exponents are natural numbers. Natural exponentiation has z^0 = 1 for every complex z.",
+      "dependencies": "Mathlib complex multiplication and powers with natural exponents supply the unit-valued zero exponent. The convention is written explicitly on OEIS HTML line 210.",
+      "hypotheses": "The target permits zero values of x, y and x+y. Positivity of n governs the arithmetic index and imposes no positivity on complex bases.",
+      "nonvacuity": "The admissible choice n = 1 with x = y = 0 explicitly exercises the convention and the sum has its divisor 1.",
+      "quantifiers": "The convention applies to every power appearing in the displayed equality, including all summands for all divisor indices.",
+      "scope_and_credit": "Schulte explicitly specifies 0^0 = 1 together with arbitrary complex x and y in the cited conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the equation specializes to 1 = 1, with one divisor. The types still admit all pairs with x+y = 0.",
+      "clause": "full-convolution-equality",
+      "conclusion": "Lean states f(n) equals the full sum of g(d) times h(n/d). The two quotient counts and the placement of each exponent agree with the source.",
+      "definitions": "Writing f(n) as the x+y power, g(d) as the x power and h(n/d) as the product of the x+y and y powers gives the displayed form.",
+      "dependencies": "The source equality is explicit on OEIS HTML line 210. Target imports Mathlib and expresses the same equality using arithmetic counts and a finite sum.",
+      "hypotheses": "The sole restriction is 0 < n. All summands have natural exponents with positive arithmetic arguments and allow arbitrary complex bases.",
+      "nonvacuity": "Positive indices such as n = 2 and n = 4 have actual divisor sums, and every pair of complex parameters is admissible.",
+      "quantifiers": "The displayed equality is required for every complex x and y and each positive n, with d bound only inside the divisor sum.",
+      "scope_and_credit": "Schulte is the conjecturer. Dressler and van de Lune are cited for the specialization. The fixed TrureTuring result has the full positive proof direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc37fb5097c1f6b5160af82b612e3dccf58cda95cc9a5839c4842c858512ddb3",
+  "repository": "lean4human/L4H-20261210-164144-3EDA-schulte-a001222-omega-binomial-convolution",
+  "reviewer_operation": "site-review-vr771QRXq-HhYzbQUnciDlEteoChJgeG7OVpY09SpjM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 2018 A001222 comment gives three functions, the complex domains, the zero-power convention and one divisor-sum equality. The entry offset and the names and linked definitions fix all count and index meanings. The six exact frozen excerpts track both counts, the universal domain, the sum and quotient, the count difference, the power convention and the whole equality. The final sentence of the comment reports the historical x = 1−y case. The other dated entries state identities and formulas.",
+  "source_digest": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3",
+  "target_id": "proposition"
+}
