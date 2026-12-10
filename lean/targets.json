@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164144-3EDA-schulte-a001222-omega-binomial-convolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Omega(m)$ count the prime factors of a positive integer $m$ with multiplicity, and let $\\omega(m)$ count its distinct prime factors. Schulte’s conjecture asserts that for every $x,y\\in\\mathbb{C}$ and every positive integer $n$,\n\n$$\n(x+y)^{\\Omega(n)}\n=\\sum_{d\\mid n} x^{\\Omega(d)}\n  \\bigl((x+y)^{\\Omega(n/d)-\\omega(n/d)}\\,y^{\\omega(n/d)}\\bigr).\n$$",
+          "title": "Schulte’s binomial Dirichlet convolution conjecture for prime-factor counts (OEIS A001222)",
+          "value": "The identity expresses a binomial power indexed by the total prime-factor count as a Dirichlet convolution involving both total and distinct prime-factor counts."
+        },
+        "zh": {
+          "statement": "设 $\\Omega(m)$ 为正整数 $m$ 的素因子个数（计重数），$\\omega(m)$ 为其不同素因子的个数。Schulte 猜想对任意 $x,y\\in\\mathbb{C}$ 和任意正整数 $n$，均有\n\n$$\n(x+y)^{\\Omega(n)}\n=\\sum_{d\\mid n} x^{\\Omega(d)}\n  \\bigl((x+y)^{\\Omega(n/d)-\\omega(n/d)}\\,y^{\\omega(n/d)}\\bigr).\n$$",
+          "title": "Schulte 的素因子计数二项式狄利克雷卷积猜想（OEIS A001222）",
+          "value": "该恒等式把以素因子总数为指数的二项式幂表示为同时涉及素因子总数和不同素因子个数的狄利克雷卷积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "COMMENTS (%C), the 10 February 2018 comment beginning “Conjecture: Let f(n)”. NAME (%N) defines A001222, and the comment links the definitions of A046660 and A001221.",
+        "path": "README.md",
+        "prior_credit": "Schulte attributes the specialization $x=1-y$ to Dressler and van de Lune (1973). The cited TrureTuring declaration proves the general identity for all complex parameters and positive indices.",
+        "revision": "9992b9a833c20d831176e37e4802daa0e5f92290",
+        "sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3"
+      },
+      "state": "preparing",
+      "target_digest": "f97192294840728ce91877366a7ace78aa8ea8e66cb59134478fe48380d3924c"
+    }
+  }
 }
