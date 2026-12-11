@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega(m)$ count the prime factors of a positive integer $m$ with multiplicity, and let $\\omega(m)$ count its distinct prime factors.",
+      "id": "prime-factor-counts",
+      "lean_fragment": "    (x + y) ^ ArithmeticFunction.cardFactors n =\n      ∑ d ∈ n.divisors,\n        x ^ ArithmeticFunction.cardFactors d *\n          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *\n            y ^ ArithmeticFunction.cardDistinctFactors (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Schulte’s conjecture asserts that for every $x,y\\in\\mathbb{C}$ and every positive integer $n$,",
+      "id": "universal-domain",
+      "lean_fragment": "  ∀ (x y : ℂ) (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum runs over all positive divisors $d$ of $n$. Each quotient $n/d$ is a positive integer,",
+      "id": "divisors-and-quotient",
+      "lean_fragment": "      ∑ d ∈ n.divisors,\n        x ^ ArithmeticFunction.cardFactors d *\n          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *\n            y ^ ArithmeticFunction.cardDistinctFactors (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Omega(m)-\\omega(m)\\ge 0$ for positive $m$.",
+      "id": "nonnegative-excess",
+      "lean_fragment": "          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for positive $m$. Use the convention $0^0=1$.",
+      "id": "zero-power-convention",
+      "lean_fragment": "    (x + y) ^ ArithmeticFunction.cardFactors n =\n      ∑ d ∈ n.divisors,\n        x ^ ArithmeticFunction.cardFactors d *\n          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *\n            y ^ ArithmeticFunction.cardDistinctFactors (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(x+y)^{\\Omega(n)}\n=\\sum_{d\\mid n} x^{\\Omega(d)}\n  \\bigl((x+y)^{\\Omega(n/d)-\\omega(n/d)}\\,y^{\\omega(n/d)}\\bigr).\n$$",
+      "id": "full-convolution-equality",
+      "lean_fragment": "    (x + y) ^ ArithmeticFunction.cardFactors n =\n      ∑ d ∈ n.divisors,\n        x ^ ArithmeticFunction.cardFactors d *\n          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *\n            y ^ ArithmeticFunction.cardDistinctFactors (n / d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9992b9a833c20d831176e37e4802daa0e5f92290",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full complex-parameter equality with its positive index guard, exact divisor quotient and natural exponents.",
+      "credit": "Werner Schulte posed the conjecture in his February 10, 2018 OEIS A001222 comment. He credits Dressler and van de Lune for the specialization x = 1−y. TrureTuring supplies the fixed general formal proof.",
+      "motivation": "The result asks how the total and distinct prime-factor counts interact under Dirichlet convolution.",
+      "statement": "Let $\\Omega(m)$ count the prime factors of a positive integer $m$ with multiplicity, and let $\\omega(m)$ count its distinct prime factors. Schulte’s conjecture asserts that for every $x,y\\in\\mathbb{C}$ and every positive integer $n$,\n\n$$\n(x+y)^{\\Omega(n)}\n=\\sum_{d\\mid n} x^{\\Omega(d)}\n  \\bigl((x+y)^{\\Omega(n/d)-\\omega(n/d)}\\,y^{\\omega(n/d)}\\bigr).\n$$",
+      "title": "Schulte’s binomial Dirichlet convolution conjecture for prime-factor counts (OEIS A001222)"
+    },
+    "zh": {
+      "contribution": "Lean 将复数参数下的完整等式写成正整数上的有限因子和，保留精确的因子商与自然数指数。",
+      "credit": "Werner Schulte 在 OEIS A001222 的 2018 年 2 月 10 日评注中提出猜想，并将 x = 1−y 的特例归于 Dressler 与 van de Lune。TrureTuring 给出完整命题的固定形式化证明。",
+      "motivation": "这个猜想询问计重与不计重的素因子计数如何通过狄利克雷卷积联系起来。",
+      "statement": "设 $\\Omega(m)$ 为正整数 $m$ 的素因子个数（计重数），$\\omega(m)$ 为其不同素因子的个数。Schulte 猜想对任意 $x,y\\in\\mathbb{C}$ 和任意正整数 $n$，均有\n\n$$\n(x+y)^{\\Omega(n)}\n=\\sum_{d\\mid n} x^{\\Omega(d)}\n  \\bigl((x+y)^{\\Omega(n/d)-\\omega(n/d)}\\,y^{\\omega(n/d)}\\bigr).\n$$",
+      "title": "Schulte 的素因子计数二项式狄利克雷卷积猜想（OEIS A001222）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164144-3EDA-schulte-a001222-omega-binomial-convolution",
+  "review_scope": {
+    "boundary_cases": "The unique divisor at n = 1 is 1. Zero parameters and a zero sum x+y are allowed, and natural powers interpret 0^0 as 1.",
+    "correspondence": {
+      "conclusion": "Expanding the named f, g and h gives the equality of the binomial power and the divisor sum with the three indicated factors.",
+      "correspondence": "The frozen README and Target have the same quantifiers, divisor ordering and natural powers as the OEIS comment. The Lean count difference expands the linked A046660 sequence.",
+      "definitions": "A001222 and A001221 are the total and distinct prime-factor counts. A046660 is their nonnegative difference and the divisor quotient is exact.",
+      "hypotheses": "The target quantifies over all complex pairs and all positive natural indices. Positivity of the divisor and complementary quotient follows from the divisor binder.",
+      "reviewer": "site-review-vr771QRXq-HhYzbQUnciDlEteoChJgeG7OVpY09SpjM",
+      "scope": "One independent conjecture is recorded in the dated comment. Its final sentence credits a historical specialization. The formal result covers the entire complex-parameter equality.",
+      "source_statement": "OEIS A001222 COMMENTS, HTML line 210, states f(n) = Sum_{d|n} g(d) h(n/d) for complex x and y with 0^0 = 1. The sequence starts at n = 1."
+    },
+    "dependencies": "Target imports Mathlib for the numeric domains, prime-factor counts, divisors, powers and finite sum. The independent citation wrapper imports the fixed TrureTuring declaration.",
+    "domains": "Both parameters lie in ℂ and each positive n, its divisors and the exact complementary quotient lie in ℕ.",
+    "nonvacuity": "Every complex pair has admissible indices, starting with n = 1. Any positive n has at least the divisor 1.",
+    "preparer": "site-publication-9992b9a833c20d831176e37e4802daa0e5f92290",
+    "reviewer": "site-review-vr771QRXq-HhYzbQUnciDlEteoChJgeG7OVpY09SpjM",
+    "source_sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3",
+    "target_digest": "f97192294840728ce91877366a7ace78aa8ea8e66cb59134478fe48380d3924c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "COMMENTS (%C), the 10 February 2018 comment beginning “Conjecture: Let f(n)”. NAME (%N) defines A001222, and the comment links the definitions of A046660 and A001221.",
+    "path": "README.md",
+    "prior_credit": "Schulte attributes the specialization $x=1-y$ to Dressler and van de Lune (1973). The cited TrureTuring declaration proves the general identity for all complex parameters and positive indices.",
+    "revision": "9992b9a833c20d831176e37e4802daa0e5f92290",
+    "sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3"
+  },
+  "source_digest": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3",
+  "sources": {
+    "README.md": {
+      "sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (x y : ℂ) (n : ℕ), 0 < n →\n    (x + y) ^ ArithmeticFunction.cardFactors n =\n      ∑ d ∈ n.divisors,\n        x ^ ArithmeticFunction.cardFactors d *\n          ((x + y) ^ (ArithmeticFunction.cardFactors (n / d) -\n            ArithmeticFunction.cardDistinctFactors (n / d)) *\n            y ^ ArithmeticFunction.cardDistinctFactors (n / d))\n",
+    "state": "preparing",
+    "target_digest": "f97192294840728ce91877366a7ace78aa8ea8e66cb59134478fe48380d3924c"
+  },
+  "target_id": "proposition"
+}

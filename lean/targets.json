@@ -24,6 +24,30 @@
           "value": "该恒等式把以素因子总数为指数的二项式幂表示为同时涉及素因子总数和不同素因子个数的狄利克雷卷积。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique divisor at n = 1 is 1. Zero parameters and a zero sum x+y are allowed, and natural powers interpret 0^0 as 1.",
+        "correspondence": {
+          "conclusion": "Expanding the named f, g and h gives the equality of the binomial power and the divisor sum with the three indicated factors.",
+          "correspondence": "The frozen README and Target have the same quantifiers, divisor ordering and natural powers as the OEIS comment. The Lean count difference expands the linked A046660 sequence.",
+          "definitions": "A001222 and A001221 are the total and distinct prime-factor counts. A046660 is their nonnegative difference and the divisor quotient is exact.",
+          "hypotheses": "The target quantifies over all complex pairs and all positive natural indices. Positivity of the divisor and complementary quotient follows from the divisor binder.",
+          "reviewer": "site-review-vr771QRXq-HhYzbQUnciDlEteoChJgeG7OVpY09SpjM",
+          "scope": "One independent conjecture is recorded in the dated comment. Its final sentence credits a historical specialization. The formal result covers the entire complex-parameter equality.",
+          "source_statement": "OEIS A001222 COMMENTS, HTML line 210, states f(n) = Sum_{d|n} g(d) h(n/d) for complex x and y with 0^0 = 1. The sequence starts at n = 1."
+        },
+        "dependencies": "Target imports Mathlib for the numeric domains, prime-factor counts, divisors, powers and finite sum. The independent citation wrapper imports the fixed TrureTuring declaration.",
+        "domains": "Both parameters lie in ℂ and each positive n, its divisors and the exact complementary quotient lie in ℕ.",
+        "evidence": {
+          "audit_sha256": "8f9c20a76ce83b66078d45af1ca0a9f036641b5127cba00f2f7520ab40207899",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc37fb5097c1f6b5160af82b612e3dccf58cda95cc9a5839c4842c858512ddb3"
+        },
+        "nonvacuity": "Every complex pair has admissible indices, starting with n = 1. Any positive n has at least the divisor 1.",
+        "preparer": "site-publication-9992b9a833c20d831176e37e4802daa0e5f92290",
+        "reviewer": "site-review-vr771QRXq-HhYzbQUnciDlEteoChJgeG7OVpY09SpjM",
+        "source_sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3",
+        "target_digest": "f97192294840728ce91877366a7ace78aa8ea8e66cb59134478fe48380d3924c"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "9992b9a833c20d831176e37e4802daa0e5f92290",
         "sha256": "aa45cec7ead135c6bd3c82514c8ec55fea97cdd13d46ae654bdcf5f38d11c3e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f97192294840728ce91877366a7ace78aa8ea8e66cb59134478fe48380d3924c"
     }
   }
